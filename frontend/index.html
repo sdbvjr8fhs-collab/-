@@ -201,11 +201,36 @@
         const title = document.getElementById('resTitle').innerText;
         const desc = document.getElementById('resDesc').innerText;
         const text = `🌿 溫馨心靈角落心理測驗 🌿\n【${userNickname}】的心靈原型是：${title}\n\n${desc}\n\n快來一起測驗你的內在溫柔吧！`;
-        navigator.clipboard.writeText(text).then(() => {
-            alert('✅ 溫馨測驗結果已成功複製到剪貼簿！');
-        }).catch(() => {
-            alert('複製失敗，請手動選取複製');
-        });
+        
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ 溫馨測驗結果已成功複製到剪貼簿！');
+            }).catch(() => {
+                fallbackCopyText(text);
+            });
+        } else {
+            fallbackCopyText(text);
+        }
+    }
+
+    function fallbackCopyText(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                alert('✅ 溫馨測驗結果已成功複製到剪貼簿！');
+            } else {
+                alert('複製失敗，請手動複製結果文字');
+            }
+        } catch (err) {
+            alert('複製失敗，請手動複製結果文字');
+        }
+        document.body.removeChild(textArea);
     }
 
     function resetQuiz() {
