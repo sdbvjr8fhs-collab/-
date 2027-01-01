@@ -3,119 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 模型網頁互動介面</title>
+    <title>溫馨心靈角落 🌟 20種動物與物品人格特質測驗</title>
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f0f2f5;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #fceade 0%, #f4d0d0 50%, #e3d2fc 100%);
+            color: #4a3b32;
             margin: 0;
-            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 20px;
         }
-        .card {
-            background: white;
+        .container {
+            background: #fffdf9;
             padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(139, 111, 103, 0.15);
             width: 100%;
-            max-width: 500px;
-        }
-        h2 {
-            margin-top: 0;
-            color: #1a73e8;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
+            max-width: 600px;
             box-sizing: border-box;
+            border: 2px solid #fcf6f0;
         }
-        button {
-            background-color: #1a73e8;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            font-weight: 600;
-            transition: background-color 0.2s;
+        h1 { margin-top: 0; color: #6b4f4f; text-align: center; font-size: 26px; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .question-title { font-size: 18px; font-weight: 600; margin-bottom: 22px; color: #5c4033; line-height: 1.5; }
+        .options-list { display: flex; flex-direction: column; gap: 14px; }
+        .option-btn {
+            background-color: #fff9f5; border: 2px solid #f0e2d8; padding: 15px 18px;
+            border-radius: 12px; font-size: 15px; text-align: left; cursor: pointer; transition: all 0.25s ease; color: #5c4033; font-weight: 500;
         }
-        button:hover {
-            background-color: #1557b0;
+        .option-btn:hover { background-color: #fcece1; border-color: #d99b82; color: #4a3b32; transform: translateY(-2px); }
+        .btn {
+            background: linear-gradient(135deg, #e07a5f 0%, #d46a4e 100%); color: white; border: none; padding: 15px;
+            font-size: 16px; border-radius: 12px; cursor: pointer; width: 100%; font-weight: 600; margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(224, 122, 95, 0.3); transition: all 0.25s ease;
         }
-        #result-box {
-            margin-top: 25px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #1a73e8;
-            border-radius: 4px;
-            min-height: 40px;
-            word-break: break-all;
+        .btn:hover { background: linear-gradient(135deg, #cc694f 0%, #bd5a3e 100%); transform: translateY(-2px); }
+        .btn-secondary {
+            background: linear-gradient(135deg, #81b29a 0%, #689b82 100%); color: white; border: none; padding: 14px;
+            font-size: 15px; border-radius: 12px; cursor: pointer; width: 100%; font-weight: 600; margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(129, 178, 154, 0.3); transition: all 0.25s ease;
         }
+        .btn-secondary:hover { background: linear-gradient(135deg, #6c9d85 0%, #57846c 100%); transform: translateY(-2px); }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #6b4f4f; }
+        .input-group input {
+            width: 100%; padding: 14px; border: 2px solid #f0e2d8; border-radius: 12px;
+            font-size: 16px; box-sizing: border-box; background-color: #fff9f5; color: #4a3b32;
+        }
+        .input-group input:focus { outline: none; border-color: #e07a5f; background-color: #fff; }
+        .progress { font-size: 14px; color: #b08968; margin-bottom: 12px; text-align: right; font-weight: 600; }
+        .result-card-box { background: #fff9f5; padding: 25px; border-radius: 16px; border: 2px dashed #e6ccb2; margin-bottom: 20px; }
+        .result-title { font-size: 24px; font-weight: bold; color: #bc6c25; margin-bottom: 12px; text-align: center; }
+        .result-subtitle { font-size: 16px; color: #7f5539; text-align: center; margin-bottom: 15px; font-weight: 600; }
+        .result-desc { font-size: 15px; line-height: 1.7; color: #5c4033; margin-bottom: 18px; text-align: left; }
+        .traits { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 5px; }
+        .tag { background-color: #fefae0; color: #dda15e; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1px solid #faedcd; }
+        .welcome-desc { color: #7f5539; text-align: center; line-height: 1.7; margin-bottom: 25px; font-size: 16px; }
     </style>
 </head>
 <body>
-
-<div class="card">
-    <h2>🤖 AI 模型線上預測</h2>
-    <div class="form-group">
-        <label for="userInput">輸入測試資料：</label>
-        <input type="text" id="userInput" placeholder="請輸入要預測的文字或特徵...">
+<div class="container">
+    <div id="welcome" class="step active">
+        <h1>☕ 溫馨心靈角落</h1>
+        <p class="welcome-desc">歡迎來到 20 種動物與物品人格特質測驗。<br>請先輸入您的暱稱，讓我們開啟這段療癒的探索之旅吧！</p>
+        <div class="input-group">
+            <label for="nicknameInput">✨ 請輸入您的暱稱：</label>
+            <input type="text" id="nicknameInput" placeholder="例如：小丸子、溫柔晴天..." maxlength="20">
+        </div>
+        <button class="btn" onclick="startQuiz()">開始心靈探索之旅 🌿</button>
     </div>
-    <button onclick="sendDataToAI()">執行預測</button>
-
-    <div id="result-box">等待輸入與預測...</div>
+    <div id="quiz" class="step">
+        <div id="progress" class="progress">題目 1 / 10</div>
+        <div id="qTitle" class="question-title">載入中...</div>
+        <div id="qOptions" class="options-list"></div>
+    </div>
+    <div id="result" class="step">
+        <h1>✨ 您的專屬心靈原型揭曉</h1>
+        <div class="result-card-box">
+            <div id="resSubtitle" class="result-subtitle"></div>
+            <div id="resTitle" class="result-title"></div>
+            <div id="resDesc" class="result-desc"></div>
+            <div id="resTraits" class="traits"></div>
+        </div>
+        <button class="btn-secondary" onclick="copyResultText()">📋 複製溫馨測驗結果</button>
+        <button class="btn" onclick="resetQuiz()">🌸 再次探索心靈</button>
+    </div>
 </div>
-
 <script>
-    async function sendDataToAI() {
-        const inputVal = document.getElementById('userInput').value.trim();
-        const resultBox = document.getElementById('result-box');
+    const PERSONALITIES = {
+        "Lion": { title: "🦁 獅子（王者領袖）", description: "天生具有領導魅力，自信果斷，喜歡掌控全局，在團體中總是自然成為主導者與精神支柱。", traits: ["王者風範", "自信果斷", "掌控全局", "領袖魅力"] },
+        "Owl": { title: "🦉 貓頭鷹（睿智學者）", description: "冷靜觀察，博學多聞，追求真理與深度思考。不輕易盲從，總能在關鍵時刻給出最深刻的見解。", traits: ["博學多聞", "冷靜觀察", "深度思考", "追求真理"] },
+        "Wolf": { title: "🐺 孤狼（獨立策略家）", description: "擁有極強的獨立性與戰術思維，不隨波逐流。享受獨處，習慣靠自己的實力解決所有難題。", traits: ["獨立自主", "戰術思維", "享受獨處", "堅毅不撓"] },
+        "Dolphin": { title: "🐬 海豚（社交發電機）", description: "熱情開朗，擅長人際互動，充滿同理心與幽默感，總是能輕易炒熱氣氛，為周遭帶來無盡歡樂。", traits: ["熱情開朗", "社交達人", "充滿同理", "歡樂泉源"] },
+        "Fox": { title: "🦊 狐狸（機智謀略家）", description: "反應極快，應變能力一流，充滿智慧與彈性。擅長察言觀色，總能用最巧妙的方式化解危機。", traits: ["機智靈敏", "應變力強", "充滿彈性", "聰明過人"] },
+        "Bear": { title: "🐻 棕熊（穩重守護者）", description: "踏實可靠，保護欲強，給人無比的安全感。外表看似溫和，但在關鍵時刻展現出驚人的力量與擔當。", traits: ["踏實可靠", "保護欲強", "穩重踏實", "強大擔當"] },
+        "Cat": { title: "🐱 貓咪（優雅神祕者）", description: "保有強烈的好奇心與個人空間，優雅、自主且帶有一點神祕感。懂得享受生活，活得隨性而精緻。", traits: ["優雅自主", "神祕感", "好奇心強", "享受生活"] },
+        "Eagle": { title: "🦅 老鷹（高瞻遠矚者）", description: "視野宏觀，目標明確，具備強大的執行力與決心。不拘泥於小節，專注於宏大的願景與未來。", traits: ["視野宏觀", "目標明確", "執行力強", "高瞻遠矚"] },
+        "Rabbit": { title: "🐰 兔子（敏銳觀察者）", description: "心思細膩，對周遭環境變化極度敏感，溫和善良。擅長傾聽，總能察覺到別人忽略的小細節。", traits: ["心思細膩", "敏銳觀察", "溫和善良", "善於傾聽"] },
+        "Turtle": { title: "🐢 烏龜（堅毅耐心者）", description: "大智若愚，毅力驚人，不受外界雜音干擾，一步一腳印穩健地朝目標前進，最終達成大業。", traits: ["堅毅不拔", "耐心十足", "穩健踏實", "大智若愚"] },
+        "Diamond": { title: "💎 鑽石（堅韌永恆者）", description: "內心強大，抗壓性極高。經過無數壓力的淬鍊後，散發出無與倫比的光芒與堅不可摧的意志。", traits: ["內心強大", "極高抗壓", "璀璨耀眼", "意志堅定"] },
+        "Hourglass": { title: "⏳ 沙漏（時間管理者）", description: "重視效率與規律，善於規劃，對節奏掌控精準。認為時間就是資源，絕不浪費每一分每一秒。", traits: ["重視效率", "生活規律", "精準掌控", "條理分明"] },
+        "Compass": { title: "🧭 指南針（堅定方向者）", description: "原則性強，內心有明確的價值觀與底線。在人生十字路口時從不迷失方向，是眾人信賴的燈塔。", traits: ["原則性強", "方向明確", "堅守底線", "指引迷津"] },
+        "Lantern": { title: "🏮 紅燈籠（溫暖療癒者）", description: "充滿同理心與溫暖，總是默默照亮黑暗，給予身邊受挫的人心靈上的慰藉與勇氣。", traits: ["溫暖療癒", "充滿同理", "默默奉獻", "心靈避風港"] },
+        "Anchor": { title: "⚓ 船錨（定海神針者）", description: "在混亂與危機中保持絕對的鎮定。當大家慌亂時，你的存在就是穩定全場的定海神針。", traits: ["絕對鎮定", "穩定全場", "臨危不亂", "強大支柱"] },
+        "Lightning": { title: "⚡ 閃電（行動派先鋒）", description: "雷厲風行，效率極高，討厭拖泥帶水。只要有想法就會立刻付諸行動，追求瞬間爆發的成果。", traits: ["雷厲風行", "極高效率", "說做就做", "爆發力強"] },
+        "Piano": { title: "🎹 鋼琴（感性藝術家）", description: "情感豐富，對美學與藝術有極高感知力。彈奏出生活的喜怒哀樂，浪漫且細膩地看待這個世界。", traits: ["情感豐富", "美學感知", "浪漫細膩", "藝術靈魂"] },
+        "Shield": { title: "🛡️ 盾牌（忠誠庇護者）", description: "極具防衛心與忠誠度。對於自己重視的家人、朋友或價值，誓死捍衛到底，絕不允許他人侵犯。", traits: ["極度忠誠", "堅決捍衛", "強大防衛", "可靠保護"] },
+        "Key": { title: "🗝️ 金鑰匙（破局智多星）", description: "擅長解開各種複雜難題。總能從刁鑽的角度切入，在絕境中找到通往成功的關鍵解法。", traits: ["解題高手", "破局思維", "刁鑽角度", "關鍵鑰匙"] },
+        "Vine": { title: "🌿 綠藤蔓（強韌適應者）", description: "生命力極強，隨遇而安。無論環境多麼惡劣貧瘠，都能找到縫隙不斷向上攀爬與生長。", traits: ["極強生命力", "隨遇而安", "不斷生長", "韌性十足"] }
+    };
 
-        if (!inputVal) {
-            alert('請先輸入內容！');
+    const questions = [
+        { title: "1. 週末有一個完全屬於你的空白假期，你最想怎麼度過？", options: ["背起背包到大自然中森呼吸", "待在舒服的房間看書或手作", "約三五好友在家溫馨煮飯聚餐", "沈浸在音樂與藝術創作裡"] },
+        { title: "2. 當團隊意見分歧時，你通常扮演什麼角色？", options: ["溫柔而堅定地帶領大家向前", "冷靜客觀地梳理問題核心", "照顧每個人的情緒維持和諧", "提出充滿美感與靈性的點子"] },
+        { title: "3. 面對生活中突然其來的重大變故，你的第一反應是？", options: ["把它當成一場勇敢的冒險", "深呼吸，冷靜規劃應對步驟", "尋找信任的夥伴互相陪伴支持", "將心情化作文字或藝術細細品味"] },
+        { title: "4. 你希望身邊最親近的朋友如何形容你？", options: ["充滿勇氣且可靠的主心骨", "聰明有深度且溫暖的存在", "善解人意又總是帶來療癒", "獨一無二且浪漫的靈魂"] },
+        { title: "5. 在日常生活中，你最無法忍受的事情是什麼？", options: ["進度停滯不前、過度拖延", "毫無邏輯與盲目的瞎忙", "冷酷無情、缺乏溫度的人事物", "一成不變、枯燥乏味的生活"] },
+        { title: "6. 當你面對一項全新且艱鉅的挑戰時，你的心態是？", options: ["躍躍欲試，準備迎接突破", "審慎評估，一步步穩健前行", "相信船到橋頭直的韌性", "隨機應變，尋找最巧妙的解法"] },
+        { title: "7. 挑選一件隨身攜帶陪伴你的療癒小物，你會選擇？", options: ["一把鋒利好用的萬用小刀", "一本質感厚重的溫馨筆記本", "一盞會散發微光的復古燈籠", "一個指引方向精準的指南針"] },
+        { title: "8. 假日漫步在街上，你更容易被哪種小店吸引？", options: ["充滿綠意植栽的戶外選品店", "安靜溫馨的手作陶藝工作室", "飄著咖啡香的獨立小書店", "充滿復古黑膠唱片的音樂行"] },
+        { title: "9. 你認為人與人相處最重要的核心價值是什麼？", options: ["坦誠相見、互相激勵成長", "彼此尊重、理性而溫和", "真誠陪伴、互相心靈守護", "靈魂共鳴、懂彼此的獨特"] },
+        { title: "10. 如果用一句話來形容你的人生座右銘，會是？", options: ["勇敢奔跑，風就是方向", "慢工細活，內心自有繁星", "溫柔永遠是世界上最強大的力量", "在任何貧瘠的縫隙中，都要努力盛開"] }
+    ];
+
+    let userNickname = "";
+    let index = 0, answers = [];
+
+    function startQuiz() {
+        const input = document.getElementById("nicknameInput").value.trim();
+        if (!input) {
+            alert("✨ 請先輸入您的暱稱，再開始測驗唷！");
             return;
         }
+        userNickname = input;
+        index = 0; answers = [];
+        show('quiz');
+        render();
+    }
 
-        resultBox.innerHTML = "⏳ 正在呼叫 AI 模型進行運算...";
+    function render() {
+        const q = questions[index];
+        document.getElementById('progress').innerText = `題目 ${index + 1} / ${questions.length}`;
+        document.getElementById('qTitle').innerText = q.title;
+        const list = document.getElementById('qOptions');
+        list.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = opt;
+            b.onclick = () => { 
+                answers.push(i); 
+                index++; 
+                if (index < questions.length) {
+                    render(); 
+                } else {
+                    calculateResult();
+                }
+            };
+            list.appendChild(b);
+        });
+    }
 
-        try {
-            const response = await fetch('http://localhost:8000/predict', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ input_data: inputVal })
+    function calculateResult() {
+        show('quiz');
+        document.getElementById('qTitle').innerText = "🌿 溫馨心靈晶球正在為您解析...";
+        document.getElementById('qOptions').innerHTML = "";
+        document.getElementById('progress').innerText = "療癒計算中...";
+
+        setTimeout(() => {
+            const totalScore = answers.reduce((acc, curr, idx) => acc + (idx + 1) * (curr + 1), 0);
+            const keys = Object.keys(PERSONALITIES);
+            const matchedKey = keys[totalScore % keys.length];
+            const result = PERSONALITIES[matchedKey];
+
+            document.getElementById('resSubtitle').innerText = `親愛的【${userNickname}】，您的專屬心靈原型是：`;
+            document.getElementById('resTitle').innerText = result.title;
+            document.getElementById('resDesc').innerText = result.description;
+
+            const traits = document.getElementById('resTraits');
+            traits.innerHTML = '';
+            result.traits.forEach(t => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerText = `# ${t}`;
+                traits.appendChild(tag);
             });
 
-            const data = await response.json();
+            show('result');
+        }, 800);
+    }
 
-            if (response.ok) {
-                resultBox.innerHTML = `✅ <strong>預測成功：</strong><br>${data.result}`;
-            } else {
-                resultBox.innerHTML = `❌ <strong>錯誤：</strong> ${data.error || '伺服器發生錯誤'}`;
-            }
-        } catch (err) {
-            resultBox.innerHTML = `❌ <strong>連線失敗：</strong> 無法連接至後端伺服器 (請確認 FastAPI 是否已啟動)`;
-        }
+    function copyResultText() {
+        const title = document.getElementById('resTitle').innerText;
+        const desc = document.getElementById('resDesc').innerText;
+        const text = `🌿 溫馨心靈角落心理測驗 🌿\n【${userNickname}】的心靈原型是：${title}\n\n${desc}\n\n快來一起測驗你的內在溫柔吧！`;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('✅ 溫馨測驗結果已成功複製到剪貼簿！');
+        }).catch(() => {
+            alert('複製失敗，請手動選取複製');
+        });
+    }
+
+    function resetQuiz() {
+        document.getElementById("nicknameInput").value = "";
+        show('welcome');
+    }
+
+    function show(id) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
     }
 </script>
-
 </body>
 </html>
